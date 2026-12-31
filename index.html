@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proyectos de Nicolás Soto en Rust, TypeScript y Linux. Sincronización de emuladores, procesamiento de voz en Discord y administración de servicios.">
+  <title>Nicolás Soto · Desarrollo de software</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f1;
+      --ink: #182524;
+      --muted: #485b59;
+      --line: #c8d0ca;
+      --accent: #005f54;
+      font: 17px/1.62 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    header, main, footer { max-width: 1080px; width: 88%; margin: auto; }
+    header, footer, nav, .row, .diagram { display: flex; align-items: center; gap: 1rem; }
+    header, footer { justify-content: space-between; padding: 1.4rem 0; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { flex-wrap: wrap; gap: .5rem 1.4rem; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    header a, footer a { font-size: .9rem; }
+    header strong { letter-spacing: -.025em; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; letter-spacing: -.05em; line-height: 1.06; }
+    h1 { font-size: clamp(3.4rem, 9vw, 6.9rem); margin: .24em 0; }
+    h2 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.3rem); }
+    p { margin: .5rem 0 1rem; max-width: 68ch; }
+    .intro { padding: clamp(1.6rem, 4vw, 3.2rem) 0 clamp(1.4rem, 3vw, 2.4rem); }
+    .intro p { font-size: clamp(1.08rem, 2.1vw, 1.38rem); line-height: 1.48; max-width: 57ch; }
+    .meta { font-size: .88rem; color: var(--muted); }
+    .intro .meta { font-size: .9rem; color: var(--accent); font-weight: 600; }
+    article { border-top: 1px solid var(--line); padding: 2rem 0; scroll-margin-top: 1rem; }
+    .row { align-items: flex-start; justify-content: space-between; }
+    .row > div { max-width: 61%; }
+    .row p { margin: .75rem 0; }
+    .row .description { font-size: 1.08rem; line-height: 1.5; }
+    .row .meta { margin-bottom: 0; }
+    .features { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .features li { border-top: 1px solid var(--line); padding: .55rem 0; }
+    .features strong { font-weight: 600; }
+    .diagram {
+      flex-direction: column;
+      justify-content: center;
+      gap: .4rem;
+      padding: 1.2rem;
+      width: 33%;
+      min-height: 11rem;
+      color: #164e45;
+      background: #e0ebe2;
+      font: .83rem/1.42 ui-monospace, Consolas, monospace;
+      margin: 0;
+    }
+    .diagram span { text-align: center; }
+    .diagram b { font-weight: 600; border: 1px solid currentColor; padding: .38rem .7rem; }
+    #chocobito .diagram { background: #e6e7f6; color: #40396f; }
+    #homelab .diagram { background: #f0e5d3; color: #693f15; }
+    footer { border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      :root { font-size: 16px; }
+      header, .row { flex-direction: column; align-items: flex-start; gap: .6rem; }
+      .row > div { max-width: 100%; }
+      .diagram { width: 100%; min-height: 0; margin: .3rem 0 1rem; }
+      nav { gap: .5rem 1rem; }
+    }
+    @media print {
+      header, footer { display: none; }
+      body { background: white; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <header>
+    <strong>Desarrollo de software</strong>
+    <nav aria-label="Proyectos">
+      <a href="#pokibu">POKIBU</a>
+      <a href="#chocobito">Chocobito</a>
+      <a href="#homelab">Homelab</a>
+      <a href="https://github.com/nsotos">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <span class="meta">Chile</span>
+      <h1>Nicolás Soto</h1>
+      <p>Desarrollo software en Rust y TypeScript. Trabajo con aplicaciones en red, procesamiento de audio y automatización de servicios en Linux.</p>
+    </div>
+    <article id="pokibu">
+      <div class="row">
+        <div>
+          <h2>POKIBU</h2>
+          <p class="description">Conecté dos instancias del emulador BizHawk mediante clientes en Rust y un servidor de retransmisión. Cada instancia ejecuta su propia partida de Pokémon y recibe la posición de los demás jugadores en tiempo real.</p>
+          <ul class="features">
+            <li><strong>Integración con el emulador.</strong> Un script en Lua lee el estado de la partida y lo intercambia con el cliente por una conexión TCP local.</li>
+            <li><strong>Sincronización en red.</strong> Los clientes envían posiciones y eventos al servidor por TCP con TLS. El servidor distribuye los mensajes entre los participantes de cada sala.</li>
+            <li><strong>Recuperación de sesiones.</strong> El cliente conserva los eventos pendientes y recupera la plaza del jugador después de una desconexión.</li>
+          </ul>
+          <p class="meta">Rust · Tokio · Lua · BizHawk · TCP/TLS</p>
+        </div>
+        <figure class="diagram" aria-label="Cada emulador se comunica con su cliente Rust por TCP local. Los clientes intercambian datos con el servidor mediante TLS.">
+          <span>BizHawk · Lua</span>
+          <span aria-hidden="true">↕</span>
+          <b>Cliente Rust · TCP local</b>
+          <span aria-hidden="true">↕</span>
+          <span>Servidor relay · TCP/TLS</span>
+        </figure>
+      </div>
+    </article>
+    <article id="chocobito">
+      <div class="row">
+        <div>
+          <h2>Chocobito</h2>
+          <p class="description">Desarrollé un bot de Discord en TypeScript que reproduce música, interpreta comandos de voz y permite administrar servidores desde el chat.</p>
+          <ul class="features">
+            <li><strong>Reconocimiento local.</strong> El bot recibe el audio de cada participante por separado. Vosk detecta quién lo llamó y Whisper transcribe la orden de esa persona en el servidor.</li>
+            <li><strong>Reproducción.</strong> FFmpeg convierte el audio a Opus para enviarlo a Discord. El bot gestiona una cola por servidor y genera recomendaciones cuando se activa la radio.</li>
+            <li><strong>Administración remota.</strong> El bot valida los permisos del usuario y consulta la API del homelab para obtener métricas, controlar servicios y solicitar respaldos.</li>
+          </ul>
+          <p class="meta">TypeScript · Node.js · Discord.js · Vosk · Whisper · FFmpeg</p>
+        </div>
+        <figure class="diagram" aria-label="Discord entrega el audio por usuario. Vosk detecta el nombre y Whisper transcribe la orden.">
+          <span>Discord · Audio por usuario</span>
+          <span aria-hidden="true">↓</span>
+          <b>Vosk · Detección del nombre</b>
+          <span aria-hidden="true">↓</span>
+          <span>Whisper · Transcripción</span>
+        </figure>
+      </div>
+    </article>
+    <article id="homelab">
+      <div class="row">
+        <div>
+          <h2>Homelab</h2>
+          <p class="description">Administro una infraestructura doméstica en Ubuntu para alojar aplicaciones, servidores de juegos y servicios de red. Desarrollé un panel web que centraliza el monitoreo y la administración remota.</p>
+          <ul class="features">
+            <li><strong>Panel y API.</strong> El panel en React y el bot de Discord usan la misma API en Fastify. Esta controla el acceso a las operaciones de administración y consulta el estado de los servicios de Linux.</li>
+            <li><strong>Operación.</strong> Gestiono procesos con systemd y uso scripts de Bash y cron para programar reinicios, mantenimiento y respaldos locales y en Google Drive.</li>
+            <li><strong>Red y almacenamiento.</strong> Configuré AdGuard Home para filtrar consultas DNS y un NAS para compartir archivos en la red local.</li>
+          </ul>
+          <p class="meta">Ubuntu · systemd · Bash · cron · TypeScript · Fastify · React</p>
+        </div>
+        <figure class="diagram" aria-label="El panel y el bot consultan una API que gestiona los servicios de Ubuntu">
+          <span>Panel React · Bot de Discord</span>
+          <span aria-hidden="true">↓</span>
+          <b>API HTTP · Fastify</b>
+          <span aria-hidden="true">↓</span>
+          <span>Ubuntu · systemd · Bash</span>
+        </figure>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <a href="#inicio">Volver arriba ↑</a>
+    <a href="https://github.com/nsotos">Nicolás Soto en GitHub ↗</a>
+  </footer>
+</body>
+</html>
